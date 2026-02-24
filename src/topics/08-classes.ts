@@ -8,6 +8,16 @@ export class Person {
     ) {};
 };
 
-const ironMan = new Person('Iron Man', 'New York');
+export class Hero extends Person {
+    constructor(
+        public alterEgo: string,
+        public age: number,
+        public realname: string,
+    ) {
+        super(realname, 'NY');
+    };
+};
+
+const ironMan = new Hero('Iron Man', 40, 'Tony');
 
 console.log(ironMan);
