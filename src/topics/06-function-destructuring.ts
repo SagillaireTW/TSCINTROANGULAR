@@ -1,28 +1,28 @@
 
-interface Product {
+export interface Product {
     description: string;
     price: number;
 };
 
-const iPhone: Product = {
-    description: 'iPhone 16 Pro Max',
-    price: 1100.0,
-};
+// const iPhone: Product = {
+//     description: 'iPhone 16 Pro Max',
+//     price: 1100.0,
+// };
 
-const airPad: Product = {
-    description: 'AirPad 11',
-    price: 550.0,
-};
+// const airPad: Product = {
+//     description: 'AirPad 11',
+//     price: 550.0,
+// };
 
-const shoppingCart = [iPhone, airPad];
-const tax = 0.15;
+// const shoppingCart = [iPhone, airPad];
+// const tax = 0.15;
 
 interface TaxCalculationOption {
     tax: number;
     products: Product[]
 };
 
-const taxCalculation = (options: TaxCalculationOption): [number, number] => {
+export const taxCalculation = (options: TaxCalculationOption): [number, number] => {
     const { products, tax } = options;
 
     let total: number = 0;
@@ -34,12 +34,12 @@ const taxCalculation = (options: TaxCalculationOption): [number, number] => {
     return [total, tax];
 };
 
-const [total, totalTax] = taxCalculation({
-    products: shoppingCart,
-    tax
-})
+// const [total, totalTax] = taxCalculation({
+//     products: shoppingCart,
+//     tax
+// })
 
-console.log(`Total: ${total}`);
-console.log(`Tax: ${totalTax}`);
+// console.log(`Total: ${total}`);
+// console.log(`Tax: ${totalTax}`);
 
 export { }
