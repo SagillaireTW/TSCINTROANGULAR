@@ -22,22 +22,24 @@ interface TaxCalculationOption {
     products: Product[]
 };
 
-const taxCalculation = (options: TaxCalculationOption): number[] => {
+const taxCalculation = (options: TaxCalculationOption): [number, number] => {
+    const { products, tax } = options;
+
     let total: number = 0;
 
-    options.products.forEach(product => {
-        total += product.price;
+    products.forEach(({ price }) => {
+        total += price;
     })
 
-    return [total, options.tax];
+    return [total, tax];
 };
 
-const result: number[] = taxCalculation({
+const [total, totalTax] = taxCalculation({
     products: shoppingCart,
     tax
 })
 
-console.log(`Total: ${result[0]}`);
-console.log(`Tax: ${result[1]}`);
+console.log(`Total: ${total}`);
+console.log(`Tax: ${totalTax}`);
 
 export { }
