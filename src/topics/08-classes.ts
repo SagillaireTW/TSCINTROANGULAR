@@ -8,16 +8,30 @@ export class Person {
     ) {};
 };
 
-export class Hero extends Person {
+// export class Hero extends Person {
+//     constructor(
+//         public alterEgo: string,
+//         public age: number,
+//         public realname: string,
+//     ) {
+//         super(realname, 'NY');
+//     };
+// };
+
+export class Hero {
+
+    // public person: Person;
+    
     constructor(
         public alterEgo: string,
         public age: number,
         public realname: string,
+        public person: Person,
     ) {
-        super(realname, 'NY');
+        // this.person = new Person(realname);
     };
 };
-
-const ironMan = new Hero('Iron Man', 40, 'Tony');
+const sagilaire = new Person('Sagilaire', 'Colombia')
+const ironMan = new Hero('Iron Man', 40, 'Tony', sagilaire);
 
 console.log(ironMan);
