@@ -23,8 +23,12 @@ const audioPlayer: AudioPlayer = {
 const { song, songDuration, details } = audioPlayer;
 const { author } = details;
 
-console.log(`Song: ${song}`);
-console.log(`Duration: ${songDuration}`);
-console.log(`Author: ${author}`);
+// console.log(`Song: ${song}`);
+// console.log(`Duration: ${songDuration}`);
+// console.log(`Author: ${author}`);
+
+const [,, trunks = 'Not found']: string[] = ['Goku', 'Vegeta', 'Trunks'];
+
+console.log(`Personaje 3: ${trunks}`);
 
 export {};
